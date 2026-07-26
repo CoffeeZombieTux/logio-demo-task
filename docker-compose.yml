@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    container_name: logio-demo-task
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - /app/vendor

@@ -1,0 +1,6 @@
+.git
+.idea
+vendor
+var/.phpunit.cache
+var/cache/*
+var/counter/*
