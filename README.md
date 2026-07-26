@@ -60,7 +60,7 @@ bootstrap with a clear error:
 
 4. **Prove the cache is actually used**: modify the cached entry, repeat
    the request from step 2 — the response now returns the edited data,
-   i.e. it was served from the cache without touching the database:
+   i.e. it was served from the cache without touching the database.
 
 5. **Check the counter**: open `var/counter/counters.txt`. After three
    requests to product `2` it contains:
@@ -115,7 +115,7 @@ tests/                — PHPUnit tests
   all writers store identical data.
 - **Counter is crash-safe under concurrency**: the whole read-modify-write
   cycle runs under `flock(LOCK_EX)`, so parallel requests cannot lose
-  increments (reproducible via the load check in walkthrough step 5).
+  increments.
   Rewriting the whole file per hit is O(n) — acceptable for the plain-text
   stage; the future step is a `RedisCounter` using atomic `INCR`. The
   increment deliberately stays on the request's critical path — a counter
